@@ -1,0 +1,183 @@
+/* Mini App styles. Pulls colours straight from Telegram's WebApp CSS vars
+   so it auto-matches the user's theme (light/dark) — but we also expose
+   manual override classes on <html> for explicit theming. */
+
+:root {
+  --bg:        var(--tg-theme-bg-color, #ffffff);
+  --bg2:       var(--tg-theme-secondary-bg-color, #f4f4f7);
+  --fg:        var(--tg-theme-text-color, #111827);
+  --hint:      var(--tg-theme-hint-color, #9ca3af);
+  --link:      var(--tg-theme-link-color, #2563eb);
+  --button:    var(--tg-theme-button-color, #2563eb);
+  --button-fg: var(--tg-theme-button-text-color, #ffffff);
+  --danger:    #ef4444;
+  --ok:        #10b981;
+  --border:    rgba(0,0,0,.08);
+  --radius:    14px;
+  --gap:       14px;
+}
+
+html.theme-dark {
+  --bg: #16181d;
+  --bg2: #1f232b;
+  --fg: #e5e7eb;
+  --hint: #8b93a3;
+  --link: #60a5fa;
+  --button: #3b82f6;
+  --button-fg: #ffffff;
+  --border: rgba(255,255,255,.08);
+}
+html.theme-light {
+  --bg: #ffffff;
+  --bg2: #f4f4f7;
+  --fg: #111827;
+  --hint: #6b7280;
+  --link: #2563eb;
+  --button: #2563eb;
+  --button-fg: #ffffff;
+  --border: rgba(0,0,0,.08);
+}
+
+* { box-sizing: border-box; }
+html, body, #app {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--bg); color: var(--fg);
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app { padding: 16px; padding-bottom: 40px; max-width: 560px; margin: 0 auto; }
+
+/* ------- top bar ------- */
+.topbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 4px 18px;
+}
+.topbar h1 {
+  font-size: 17px; font-weight: 600; margin: 0; flex: 1;
+}
+.topbar .pill {
+  font-size: 12px; padding: 4px 10px;
+  border-radius: 999px; background: var(--bg2);
+  color: var(--hint);
+}
+.topbar .pill.ok    { color: var(--ok); }
+.topbar .pill.bad   { color: var(--danger); }
+
+.row { display: flex; gap: 8px; align-items: center; }
+
+/* ------- card ------- */
+.card {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: var(--gap);
+  border: 1px solid var(--border);
+}
+.card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.card p.hint { margin: 0 0 12px; color: var(--hint); font-size: 13px; }
+
+/* ------- form fields ------- */
+.field { margin-bottom: 12px; }
+.field label { display:block; font-size: 12px; color: var(--hint); margin-bottom: 6px; }
+input[type="text"], input[type="tel"], input[type="password"], select {
+  width: 100%; padding: 12px 14px;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--button); }
+.error { color: var(--danger); font-size: 13px; margin-top: 6px; }
+
+/* ------- buttons ------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; padding: 12px 18px; border-radius: 12px;
+  font: inherit; font-weight: 600;
+  background: var(--button); color: var(--button-fg);
+  cursor: pointer;
+  transition: transform .04s, opacity .15s;
+}
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn.full { width: 100%; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+.btn.danger { background: var(--danger); }
+
+/* ------- toggle / segmented ------- */
+.segmented {
+  display: flex; gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 12px;
+}
+.segmented button {
+  flex: 1; border: 0; background: transparent;
+  padding: 8px 0; border-radius: 9px;
+  color: var(--fg);
+  font: inherit; font-weight: 500;
+  cursor: pointer;
+}
+.segmented button.active {
+  background: var(--button); color: var(--button-fg);
+}
+
+/* range */
+input[type="range"] { width: 100%; accent-color: var(--button); }
+
+/* preview */
+.preview {
+  font-size: 18px;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  word-break: break-word;
+}
+
+/* stats grid */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stats-grid > div {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+}
+.stats-grid .num { font-size: 22px; font-weight: 700; }
+.stats-grid .lbl { font-size: 12px; color: var(--hint); }
+
+/* small util */
+.muted { color: var(--hint); }
+.center { text-align: center; }
+.spacer { height: 8px; }
+
+.lang-row { display: flex; gap: 6px; }
+.lang-row button {
+  flex: 1; padding: 8px 0;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+.lang-row button.active { background: var(--button); color: var(--button-fg); border-color: transparent; }
+
+.toast {
+  position: fixed; left: 50%; top: 18px; transform: translateX(-50%);
+  background: var(--fg); color: var(--bg);
+  padding: 10px 16px; border-radius: 999px;
+  font-size: 14px; opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+  z-index: 1000;
+}
+.toast.show { opacity: .92; }
+
+.spinner {
+  display: inline-block; width: 16px; height: 16px;
+  border: 2px solid currentColor; border-bottom-color: transparent;
+  border-radius: 50%; animation: spin .8s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
