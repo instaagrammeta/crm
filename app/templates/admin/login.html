@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin · Animated Userbot</title>
+  <link rel="stylesheet" href="/static/admin.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-logo">⚡</div>
+    <h1>Animated Userbot</h1>
+    <p class="muted">Admin sign-in</p>
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label>Username</label>
+        <input name="username" type="text" required autofocus />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input name="password" type="password" required />
+      </div>
+      <div id="login-err" class="error"></div>
+      <button type="submit" class="btn primary full">Sign in</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const errEl = document.getElementById("login-err");
+      errEl.textContent = "";
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: fd.get("username"),
+            password: fd.get("password"),
+          }),
+          credentials: "same-origin",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          errEl.textContent = data.error === "bad_credentials"
+            ? "Invalid username or password"
+            : (data.error || ("HTTP " + res.status));
+          return;
+        }
+        location.href = "/admin";
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
